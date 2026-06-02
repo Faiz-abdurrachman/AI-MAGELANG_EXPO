@@ -8,7 +8,7 @@ window.SorceryApp.nav = function () {
     <header class="nav">
       <div class="container nav__inner">
         <a href="#top" class="nav__brand">
-          ${window.SorceryIcons.logo}
+          <img class="nav__brand-logo" src="assets/Logo.png" alt="Magelang AI Expo logo">
           <span>MAGELANG AI EXPO<small>AI Expo 2026</small></span>
         </a>
         <nav class="nav__menu" id="nav-menu" role="navigation" aria-label="Main navigation">

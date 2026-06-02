@@ -63,6 +63,14 @@
 }
 
 .nav__brand svg { width: 28px; height: 28px; color: var(--blue-500); flex-shrink: 0; }
+
+.nav__brand-logo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 50%;
+}
 .nav__brand small {
   display: none;
   font-size: 0.5625rem;
@@ -234,6 +242,7 @@
   }
 
   .nav__brand svg { width: 32px; height: 32px; }
+  .nav__brand-logo { width: 34px; height: 34px; }
   .nav__brand small { display: block; }
 
   /* Desktop: menu is inline, NOT fixed overlay */
