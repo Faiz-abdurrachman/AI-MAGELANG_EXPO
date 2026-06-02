@@ -9,7 +9,7 @@
    */
 
 const CONFIG = {
-  SPREADSHEET_ID: 'PASTE_YOUR_SPREADSHEET_ID_HERE',
+  SPREADSHEET_ID: '1fDTu3ZCNGzW2YXpfiSq5zJAUks5bfbXcs5spBY6OMGE',
   SHEET_NAME: 'Submissions',
   ORGANIZER_EMAILS: ['Contact@data-sorcerers.com'],
   EVENT_NAME: 'Magelang AI Expo 2026',

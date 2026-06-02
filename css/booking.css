@@ -1,0 +1,2611 @@
+/* ============================================
+   INTERACTIVE SEAT BOOKING
+   ============================================ */
+
+.booking {
+  overflow: hidden;
+}
+
+.booking__head {
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.booking__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.booking__map-card,
+.booking__panel,
+.booking__form,
+.booking__legend {
+  background:
+    linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(2, 6, 23, 0.9)),
+    radial-gradient(circle at 20% 0%, rgba(124, 58, 237, 0.14), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.18), transparent 30%);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+}
+
+.booking__map-card {
+  padding: 1rem;
+}
+
+.booking__toolbar {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.booking__toolbar h3,
+.booking__form-head h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+
+.booking__kicker,
+.booking__panel-label {
+  margin: 0 0 0.35rem;
+  color: var(--blue-300);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: none;
+}
+
+.booking__filters {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.booking-filter {
+  min-height: 40px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(2, 6, 23, 0.55);
+  color: var(--gray-600);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.booking-filter.is-active,
+.booking-filter:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(14, 165, 233, 0.14);
+  color: var(--white);
+}
+
+.venue-map {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.venue-zone {
+  min-width: 0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.42);
+  padding: 0.9rem;
+  color: var(--gray-700);
+  transition: opacity var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.venue-zone > span,
+.venue-zone__label span {
+  display: block;
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.venue-zone strong {
+  display: block;
+  color: var(--blue-300);
+  font-size: 1rem;
+  line-height: 1.2;
+  margin-top: 0.2rem;
+}
+
+.venue-zone small,
+.venue-zone__label small {
+  display: block;
+  color: var(--gray-500);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+}
+
+.venue-zone--stage {
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(124, 58, 237, 0.2)),
+    rgba(2, 6, 23, 0.74);
+  border-color: rgba(125, 211, 252, 0.45);
+}
+
+.venue-zone--stage strong {
+  font-size: 1.25rem;
+}
+
+.venue-zone--registration,
+.venue-zone--entrance {
+  border-style: dashed;
+}
+
+.venue-zone--registration {
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+.venue-zone--entrance {
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.venue-zone--photo {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.venue-zone--restroom {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.venue-zone.is-muted,
+.booking-unit.is-muted {
+  opacity: 0.3;
+}
+
+.seat-grid,
+.booth-grid,
+.workshop-grid {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.seat-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.seat-grid--vip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.booth-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.workshop-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.booking-unit {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--white);
+  background: rgba(15, 23, 42, 0.9);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.booking-unit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(125, 211, 252, 0.72);
+  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.14);
+}
+
+.booking-unit.is-available {
+  background: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.booking-unit.is-selected {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.85), rgba(14, 165, 233, 0.7));
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #00111f;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15), 0 16px 30px rgba(14, 165, 233, 0.26);
+}
+
+.booking-unit.is-booked {
+  background: rgba(100, 116, 139, 0.22);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: var(--gray-500);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.booking-unit.is-vip {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.38), rgba(14, 165, 233, 0.2));
+  border-color: rgba(167, 139, 250, 0.48);
+}
+
+.booking-unit--booth,
+.booking-unit--workshop {
+  min-height: 58px;
+  border-radius: 14px;
+}
+
+.booking__side {
+  display: grid;
+  gap: 1rem;
+}
+
+.booking__panel,
+.booking__form,
+.booking__legend {
+  padding: 1.1rem;
+}
+
+.booking__empty {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.46);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+}
+
+.booking__empty strong {
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.booking__empty span {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.booking__empty.is-warning {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.booking-choice__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.booking-choice__code {
+  color: var(--white);
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.booking-status {
+  border-radius: var(--radius-full);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: capitalize;
+}
+
+.booking-status--available {
+  background: rgba(14, 165, 233, 0.16);
+  color: var(--blue-300);
+}
+
+.booking-status--selected {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--neon-cyan);
+}
+
+.booking-status--booked {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--gray-500);
+}
+
+.booking-status--vip {
+  background: rgba(124, 58, 237, 0.22);
+  color: #c4b5fd;
+}
+
+.booking-choice dl,
+.booking-confirm dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.booking-choice dl div,
+.booking-confirm dl div {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.booking-choice dt,
+.booking-confirm dt {
+  color: var(--gray-500);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+
+.booking-choice dd,
+.booking-confirm dd {
+  margin: 0;
+  color: var(--gray-900);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.booking-choice__reserve,
+.booking__reserve,
+.booking-confirm__ticket {
+  width: 100%;
+  margin-top: 1rem;
+  border-radius: 14px;
+}
+
+.booking__form .form__field {
+  margin-bottom: 1rem;
+}
+
+.booking__legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.booking__legend-grid span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--gray-700);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.legend-dot--available { background: var(--blue-500); }
+.legend-dot--selected { background: var(--neon-cyan); }
+.legend-dot--booked { background: var(--gray-400); }
+.legend-dot--vip { background: #8b5cf6; }
+
+.booking__flow {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.booking__flow strong {
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+.booking__flow p {
+  margin: 0.35rem 0 0;
+  color: var(--gray-500);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.booking-confirm {
+  display: grid;
+  gap: 1rem;
+}
+
+.booking-confirm__badge {
+  width: fit-content;
+  border-radius: var(--radius-full);
+  padding: 0.45rem 0.7rem;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.booking-confirm h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.55rem;
+}
+
+@media (min-width: 760px) {
+  .booking__toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .venue-map {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "reg stage stage stage stage photo"
+      "vip vip seats seats booths booths"
+      "vip vip seats seats booths booths"
+      "rest work work work work exit";
+  }
+
+  .venue-zone--stage { grid-area: stage; }
+  .venue-zone--registration { grid-area: reg; }
+  .venue-zone--vip { grid-area: vip; }
+  .venue-zone--seats { grid-area: seats; }
+  .venue-zone--booths { grid-area: booths; }
+  .venue-zone--workshop { grid-area: work; }
+  .venue-zone--photo { grid-area: photo; }
+  .venue-zone--restroom { grid-area: rest; }
+  .venue-zone--entrance { grid-area: exit; }
+
+  .booking__legend-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .booking__layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 1.5rem;
+  }
+
+  .booking__map-card {
+    padding: 1.25rem;
+  }
+
+  .booking__side {
+    position: sticky;
+    top: 110px;
+  }
+
+  .booking__legend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .venue-map {
+    min-height: 680px;
+  }
+
+  .venue-zone {
+    padding: 1rem;
+  }
+}
+
+/* Reference layout: booking-seat-layout.jpeg inspired blueprint */
+.booking .venue-map {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: none;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.8rem;
+  border: 1.5px solid rgba(12, 74, 110, 0.65);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 255, 0.94)),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+  color: var(--blue-950);
+}
+
+.venue-map__title {
+  display: grid;
+  gap: 0.15rem;
+  text-align: center;
+  color: var(--blue-950);
+}
+
+.venue-map__title strong {
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.venue-map__title span {
+  color: var(--blue-900);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.venue-floor {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 2px solid rgba(8, 47, 73, 0.88);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.venue-floor--upper {
+  grid-template-columns: 1fr;
+}
+
+.venue-floor--lower {
+  grid-template-columns: 1fr;
+}
+
+.booking .venue-zone {
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1.5px solid rgba(12, 74, 110, 0.78);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--blue-950);
+  box-shadow: none;
+}
+
+.booking .venue-zone > span,
+.booking .venue-zone__label span {
+  color: var(--blue-950);
+  font-size: 0.72rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.booking .venue-zone strong {
+  color: var(--blue-950);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.booking .venue-zone small,
+.booking .venue-zone__label small {
+  color: rgba(8, 47, 73, 0.68);
+  text-align: center;
+}
+
+.booking .venue-zone--stage {
+  min-height: 190px;
+  background:
+    linear-gradient(180deg, rgba(8, 47, 73, 0.98), rgba(12, 74, 110, 0.95)),
+    radial-gradient(circle at 20% 88%, rgba(34, 211, 238, 0.26), transparent 32%);
+  border-color: var(--blue-950);
+  color: var(--white);
+}
+
+.booking .venue-zone--stage span,
+.booking .venue-zone--stage strong,
+.booking .venue-zone--stage small {
+  color: var(--white);
+}
+
+.booking .venue-zone--stage span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: center;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+}
+
+.booking .venue-zone--stage strong {
+  font-size: 0.78rem;
+}
+
+.booking .venue-zone--vip {
+  background: rgba(239, 246, 255, 0.92);
+  border-style: dashed;
+}
+
+.booking .venue-zone--seats {
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.booking .venue-zone--booths {
+  background: rgba(239, 246, 255, 0.6);
+}
+
+.booking .venue-zone--photo {
+  min-height: 58px;
+  background: rgba(224, 242, 254, 0.75);
+}
+
+.booking .venue-zone--registration {
+  background: rgba(220, 252, 231, 0.72);
+  border-color: rgba(21, 128, 61, 0.75);
+}
+
+.booking .venue-zone--bar {
+  min-height: 150px;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.booking .venue-zone--dining {
+  min-height: 180px;
+  background: rgba(254, 243, 199, 0.58);
+}
+
+.booking .venue-zone--restroom {
+  background: rgba(191, 219, 254, 0.66);
+}
+
+.booking .venue-zone--workshop {
+  background: rgba(237, 233, 254, 0.62);
+}
+
+.booking .venue-zone--smoking {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.booking .venue-zone--hall-entry,
+.booking .venue-zone--main-entrance {
+  min-height: 50px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 999px 999px 8px 8px;
+}
+
+.booking .seat-grid,
+.booking .booth-grid,
+.booking .workshop-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.booking .seat-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem 0.45rem;
+}
+
+.booking .seat-grid--vip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.booking .booth-grid {
+  grid-template-columns: repeat(2, minmax(92px, 1fr));
+  gap: 0.85rem;
+}
+
+.booking .workshop-grid {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.28rem;
+  transform: rotate(14deg);
+  transform-origin: center;
+}
+
+.booking .booking-unit {
+  position: relative;
+  min-height: 28px;
+  border-radius: 4px;
+  border-color: rgba(8, 47, 73, 0.55);
+  background: #d1d5db;
+  color: var(--blue-950);
+  font-size: 0.62rem;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.booking .booking-unit.is-available {
+  background: #d9dee7;
+  border-color: rgba(8, 47, 73, 0.54);
+}
+
+.booking .booking-unit.is-selected {
+  background: #22d3ee;
+  color: var(--blue-950);
+  border-color: var(--blue-950);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.28);
+}
+
+.booking .booking-unit.is-vip {
+  background: #60a5fa;
+  color: var(--white);
+  border-color: rgba(8, 47, 73, 0.7);
+}
+
+.booking .booking-unit.is-booked {
+  background: rgba(248, 250, 252, 0.85);
+  color: rgba(8, 47, 73, 0.55);
+  border-color: rgba(8, 47, 73, 0.4);
+  text-decoration: none;
+}
+
+.booking .booking-unit.is-booked::before,
+.booking .booking-unit.is-booked::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.92);
+  transform: rotate(42deg);
+}
+
+.booking .booking-unit.is-booked::after {
+  transform: rotate(-42deg);
+}
+
+.booking .booking-unit--vip {
+  min-height: 30px;
+  border-radius: 7px;
+}
+
+.booking .booking-unit--booth {
+  min-height: 58px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--blue-950);
+  font-size: 0.7rem;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 16px;
+  border-radius: 2px;
+  font-size: 0;
+}
+
+.venue-flow {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.venue-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 3px solid currentColor;
+}
+
+.venue-flow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.venue-flow--purple {
+  color: #7e22ce;
+}
+
+.venue-flow--green {
+  color: #15803d;
+}
+
+.booking__flow p {
+  color: var(--gray-500);
+}
+
+@media (min-width: 760px) {
+  .booking .venue-map {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+
+  .venue-floor--upper {
+    min-height: 455px;
+    grid-template-columns: 0.95fr 0.46fr 2.1fr 2.45fr;
+    grid-template-rows: 1fr 1fr 74px 42px;
+    grid-template-areas:
+      "stage vip seats booths"
+      "stage vip seats booths"
+      "photo photo photo entry"
+      "photo photo photo entry";
+  }
+
+  .venue-floor--lower {
+    min-height: 465px;
+    grid-template-columns: 0.85fr 2fr 2fr 0.8fr;
+    grid-template-rows: 1.15fr 1.45fr 0.55fr;
+    grid-template-areas:
+      "reg bar dining restroom"
+      "entrance bar dining restroom"
+      "workshop workshop workshop smoking";
+  }
+
+  .venue-zone--stage { grid-area: stage; }
+  .venue-zone--vip { grid-area: vip; }
+  .venue-zone--seats { grid-area: seats; }
+  .venue-zone--booths { grid-area: booths; }
+  .venue-zone--photo { grid-area: photo; }
+  .venue-zone--hall-entry { grid-area: entry; }
+  .venue-zone--main-entrance { grid-area: entrance; }
+  .venue-zone--registration { grid-area: reg; }
+  .venue-zone--bar { grid-area: bar; }
+  .venue-zone--dining { grid-area: dining; }
+  .venue-zone--restroom { grid-area: restroom; }
+  .venue-zone--workshop { grid-area: workshop; }
+  .venue-zone--smoking { grid-area: smoking; }
+
+  .venue-flow {
+    display: block;
+  }
+
+  .venue-flow--seat-a,
+  .venue-flow--seat-b {
+    left: 26%;
+    width: 29%;
+    height: 1px;
+  }
+
+  .venue-flow--seat-a { top: 31%; }
+  .venue-flow--seat-b { top: 56%; }
+
+  .venue-flow--expo-a {
+    left: 59%;
+    top: 26%;
+    width: 32%;
+  }
+
+  .venue-flow--expo-b {
+    left: 60%;
+    top: 62%;
+    width: 30%;
+    transform: rotate(180deg);
+  }
+
+  .venue-flow--reg-a {
+    left: 7%;
+    bottom: 29%;
+    width: 46%;
+    transform: rotate(-90deg);
+    transform-origin: left center;
+  }
+
+  .venue-flow--reg-b {
+    left: 13%;
+    top: 23%;
+    width: 46%;
+  }
+
+  .venue-flow--to-stage {
+    left: 57%;
+    top: -8%;
+    width: 14%;
+    transform: rotate(-90deg);
+    transform-origin: left center;
+  }
+}
+
+@media (min-width: 1180px) {
+  .booking__layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .booking .venue-map {
+    padding: 1rem;
+  }
+}
+
+/* Dark event-map skin: keep the reference layout, restore the original booking style */
+.booking .venue-map {
+  border-color: rgba(56, 189, 248, 0.22);
+  background:
+    radial-gradient(circle at 18% 10%, rgba(124, 58, 237, 0.18), transparent 28%),
+    radial-gradient(circle at 90% 18%, rgba(14, 165, 233, 0.2), transparent 30%),
+    linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+  color: var(--gray-900);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.booking .venue-map__title {
+  color: var(--white);
+}
+
+.booking .venue-map__title strong {
+  color: var(--white);
+  text-shadow: 0 0 28px rgba(14, 165, 233, 0.22);
+}
+
+.booking .venue-map__title span {
+  color: var(--blue-300);
+}
+
+.booking .venue-floor {
+  border-color: rgba(56, 189, 248, 0.2);
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(2, 6, 23, 0.68)),
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.07), transparent 42%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.booking .venue-zone {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(2, 6, 23, 0.48);
+  color: var(--gray-700);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.booking .venue-zone > span,
+.booking .venue-zone__label span {
+  color: var(--white);
+}
+
+.booking .venue-zone strong {
+  color: var(--blue-300);
+}
+
+.booking .venue-zone small,
+.booking .venue-zone__label small {
+  color: var(--gray-500);
+}
+
+.booking .venue-zone--stage {
+  background:
+    linear-gradient(180deg, rgba(8, 47, 73, 0.96), rgba(2, 6, 23, 0.92)),
+    radial-gradient(circle at 30% 86%, rgba(34, 211, 238, 0.22), transparent 38%);
+  border-color: rgba(125, 211, 252, 0.38);
+}
+
+.booking .venue-zone--stage strong {
+  color: var(--blue-200);
+}
+
+.booking .venue-zone--vip {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.2), rgba(2, 6, 23, 0.5));
+  border-color: rgba(167, 139, 250, 0.32);
+}
+
+.booking .venue-zone--seats {
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.booking .venue-zone--booths {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+.booking .venue-zone--photo {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.28);
+}
+
+.booking .venue-zone--registration {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.32);
+}
+
+.booking .venue-zone--bar {
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.booking .venue-zone--dining {
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(251, 191, 36, 0.24);
+}
+
+.booking .venue-zone--restroom {
+  background: rgba(59, 130, 246, 0.13);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.booking .venue-zone--workshop {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+.booking .venue-zone--smoking {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.booking .venue-zone--hall-entry,
+.booking .venue-zone--main-entrance {
+  background: rgba(2, 6, 23, 0.72);
+  border-color: rgba(34, 211, 238, 0.32);
+}
+
+.booking .booking-unit {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(148, 163, 184, 0.26);
+  color: var(--white);
+  border-radius: 8px;
+}
+
+.booking .booking-unit.is-available {
+  background: rgba(14, 165, 233, 0.14);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.booking .booking-unit.is-selected {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.88), rgba(14, 165, 233, 0.75));
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #00111f;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14), 0 14px 28px rgba(14, 165, 233, 0.24);
+}
+
+.booking .booking-unit.is-vip {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.46), rgba(14, 165, 233, 0.2));
+  border-color: rgba(167, 139, 250, 0.5);
+  color: var(--white);
+}
+
+.booking .booking-unit.is-booked {
+  background: rgba(100, 116, 139, 0.22);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: var(--gray-500);
+}
+
+.booking .booking-unit.is-booked::before,
+.booking .booking-unit.is-booked::after {
+  background: rgba(248, 113, 113, 0.95);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.28);
+}
+
+.booking .booking-unit--booth {
+  background: rgba(2, 6, 23, 0.52);
+}
+
+.booking .booking-unit--workshop {
+  background: rgba(167, 139, 250, 0.28);
+}
+
+/* Compact pass: keep the reference arrangement without letting the section dominate the page */
+.booking {
+  padding-block: 4.5rem;
+}
+
+.booking__head .section-title {
+  margin-bottom: 1rem;
+}
+
+.booking__head .section-subtitle {
+  margin-bottom: 2rem;
+}
+
+.booking__layout {
+  gap: 1rem;
+}
+
+.booking__map-card {
+  padding: 0.85rem;
+  border-radius: 18px;
+}
+
+.booking__toolbar {
+  margin-bottom: 0.75rem;
+}
+
+.booking .venue-map {
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border-radius: 14px;
+}
+
+.booking .venue-map__title strong {
+  font-size: clamp(1.15rem, 3vw, 1.85rem);
+}
+
+.booking .venue-map__title span {
+  font-size: 0.7rem;
+}
+
+.booking .venue-floor {
+  gap: 0.5rem;
+  padding: 0.55rem;
+  border-radius: 10px;
+}
+
+.booking .venue-zone {
+  min-height: 56px;
+  padding: 0.55rem;
+  border-radius: 8px;
+}
+
+.booking .venue-zone > span,
+.booking .venue-zone__label span {
+  font-size: 0.64rem;
+}
+
+.booking .venue-zone strong {
+  font-size: 0.76rem;
+}
+
+.booking .venue-zone small,
+.booking .venue-zone__label small {
+  font-size: 0.65rem;
+}
+
+.booking .venue-zone--stage {
+  min-height: 140px;
+}
+
+.booking .venue-zone--stage span {
+  font-size: 1rem;
+}
+
+.booking .venue-zone--bar {
+  min-height: 108px;
+}
+
+.booking .venue-zone--dining {
+  min-height: 120px;
+}
+
+.booking .venue-zone--photo,
+.booking .venue-zone--hall-entry,
+.booking .venue-zone--main-entrance {
+  min-height: 44px;
+}
+
+.booking .seat-grid,
+.booking .booth-grid,
+.booking .workshop-grid {
+  gap: 0.28rem;
+  margin-top: 0.5rem;
+}
+
+.booking .booth-grid {
+  grid-template-columns: repeat(2, minmax(76px, 1fr));
+  gap: 0.5rem;
+}
+
+.booking .workshop-grid {
+  gap: 0.2rem;
+}
+
+.booking .booking-unit {
+  min-height: 24px;
+  font-size: 0.55rem;
+  border-radius: 6px;
+}
+
+.booking .booking-unit--vip {
+  min-height: 24px;
+}
+
+.booking .booking-unit--booth {
+  min-height: 42px;
+  font-size: 0.6rem;
+  border-radius: 7px;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 12px;
+}
+
+.booking__panel,
+.booking__form,
+.booking__legend {
+  padding: 0.95rem;
+  border-radius: 18px;
+}
+
+.booking__form .form__field {
+  margin-bottom: 0.72rem;
+}
+
+.booking__form .form__input,
+.booking__form .form__select {
+  padding: 0.78rem 0.85rem;
+  border-radius: 10px;
+}
+
+.booking__reserve,
+.booking-choice__reserve,
+.booking-confirm__ticket {
+  min-height: 42px;
+  padding-block: 0.72rem;
+}
+
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    min-height: 330px;
+    grid-template-columns: 0.85fr 0.38fr 1.9fr 2.2fr;
+    grid-template-rows: 1fr 1fr 52px 30px;
+  }
+
+  .venue-floor--lower {
+    min-height: 315px;
+    grid-template-columns: 0.75fr 1.8fr 1.8fr 0.72fr;
+    grid-template-rows: 1fr 1.2fr 0.48fr;
+  }
+}
+
+@media (min-width: 1120px) {
+  .booking {
+    padding-block: 5.25rem;
+  }
+
+  .booking__layout {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 1rem;
+  }
+
+  .booking__side {
+    top: 96px;
+  }
+}
+
+/* Refinement pass: cleaner reference proportions and calmer classroom block */
+.booking .venue-floor--upper,
+.booking .venue-floor--lower {
+  overflow: hidden;
+}
+
+.booking .venue-zone--seats,
+.booking .venue-zone--booths,
+.booking .venue-zone--workshop {
+  align-content: start;
+  justify-content: start;
+}
+
+.booking .venue-zone--workshop {
+  overflow: hidden;
+}
+
+.booking .workshop-grid {
+  width: min(92%, 420px);
+  margin: 0.45rem auto 0;
+  grid-template-columns: repeat(9, minmax(10px, 1fr));
+  gap: 0.16rem 0.22rem;
+  transform: rotate(10deg);
+  transform-origin: center;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 9px;
+  border-radius: 2px;
+}
+
+.booking .booking-unit.is-booked {
+  background: rgba(239, 68, 68, 0.88);
+  border-color: rgba(254, 202, 202, 0.42);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.booking .booking-unit.is-booked::before,
+.booking .booking-unit.is-booked::after {
+  display: none;
+}
+
+.booking .booking-unit.is-booked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.82fr 0.34fr 1.82fr 2.28fr;
+    grid-template-rows: 1fr 1fr 48px 28px;
+    grid-template-areas:
+      "stage vip seats booths"
+      "stage vip seats booths"
+      "photo photo photo entry"
+      "photo photo photo entry";
+  }
+
+  .venue-floor--lower {
+    grid-template-columns: 0.72fr 1.72fr 1.9fr 0.72fr;
+    grid-template-rows: 0.92fr 1.06fr 0.5fr;
+    grid-template-areas:
+      "reg bar dining restroom"
+      "entrance bar dining restroom"
+      "workshop workshop workshop smoking";
+  }
+
+  .booking .venue-zone--stage {
+    min-height: 310px;
+  }
+
+  .booking .venue-zone--vip {
+    padding-inline: 0.42rem;
+  }
+
+  .booking .seat-grid--vip {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.24rem 0.42rem;
+    align-content: center;
+    min-height: 210px;
+  }
+
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 0.55rem;
+  }
+
+  .booking .booking-unit--booth {
+    min-height: 46px;
+    font-size: 0.54rem;
+  }
+
+  .booking .venue-zone--workshop {
+    min-height: 96px;
+  }
+
+  .booking .workshop-grid {
+    transform: rotate(8deg);
+  }
+
+  .venue-flow--seat-a,
+  .venue-flow--seat-b,
+  .venue-flow--expo-a,
+  .venue-flow--expo-b,
+  .venue-flow--reg-a,
+  .venue-flow--reg-b,
+  .venue-flow--to-stage {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 759px) {
+  .booking .workshop-grid {
+    transform: none;
+    width: 100%;
+  }
+}
+
+/* Accuracy pass: closer to the reference floor plan */
+.booking .venue-zone {
+  position: relative;
+}
+
+.booking .venue-zone__label {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0.35rem 0;
+  border-right: 1px solid rgba(125, 211, 252, 0.16);
+  pointer-events: none;
+}
+
+.booking .venue-zone__label span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.booking .venue-zone__label small {
+  display: none;
+}
+
+.booking .venue-zone--vip,
+.booking .venue-zone--seats,
+.booking .venue-zone--booths,
+.booking .venue-zone--workshop {
+  padding-left: 2.55rem;
+}
+
+.booking .venue-zone--seats::before,
+.booking .venue-zone--seats::after {
+  content: "";
+  position: absolute;
+  left: 3rem;
+  right: 0.75rem;
+  height: 2px;
+  border-top: 2px solid rgba(126, 34, 206, 0.72);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.booking .venue-zone--seats::before {
+  top: 36%;
+}
+
+.booking .venue-zone--seats::after {
+  top: 66%;
+}
+
+.booking .venue-zone--seats .seat-grid {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  align-content: center;
+}
+
+.booking .venue-zone--vip .seat-grid--vip {
+  grid-template-columns: 1fr;
+}
+
+.booking .venue-zone--booths {
+  border-left-style: solid;
+}
+
+.booking .venue-zone--booths::before,
+.booking .venue-zone--booths::after {
+  content: "";
+  position: absolute;
+  left: 2.65rem;
+  right: 0.65rem;
+  height: 2px;
+  border-top: 2px solid rgba(126, 34, 206, 0.72);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.booking .venue-zone--booths::before {
+  top: 24%;
+}
+
+.booking .venue-zone--booths::after {
+  top: 58%;
+}
+
+.booking .booth-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(42px, 1fr));
+  grid-template-areas:
+    "b1 b2 b3 b4 . b5 b6"
+    ". . . . . . b7"
+    ". . b16 b15 . . b8"
+    "b14 b13 b12 . b11 b10 b9";
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.booking .booth-grid .booking-unit {
+  min-width: 0;
+}
+
+.booking .booth-grid .booking-unit:nth-child(1) { grid-area: b1; }
+.booking .booth-grid .booking-unit:nth-child(2) { grid-area: b2; }
+.booking .booth-grid .booking-unit:nth-child(3) { grid-area: b3; }
+.booking .booth-grid .booking-unit:nth-child(4) { grid-area: b4; }
+.booking .booth-grid .booking-unit:nth-child(5) { grid-area: b5; }
+.booking .booth-grid .booking-unit:nth-child(6) { grid-area: b6; }
+.booking .booth-grid .booking-unit:nth-child(7) { grid-area: b7; }
+.booking .booth-grid .booking-unit:nth-child(8) { grid-area: b8; }
+.booking .booth-grid .booking-unit:nth-child(9) { grid-area: b9; }
+.booking .booth-grid .booking-unit:nth-child(10) { grid-area: b10; }
+.booking .booth-grid .booking-unit:nth-child(11) { grid-area: b11; }
+.booking .booth-grid .booking-unit:nth-child(12) { grid-area: b12; }
+.booking .booth-grid .booking-unit:nth-child(13) { grid-area: b13; }
+.booking .booth-grid .booking-unit:nth-child(14) { grid-area: b14; }
+.booking .booth-grid .booking-unit:nth-child(15) { grid-area: b15; }
+.booking .booth-grid .booking-unit:nth-child(16) { grid-area: b16; }
+
+.booking .booking-unit--booth {
+  min-height: 40px;
+  padding-inline: 0.2rem;
+}
+
+.booking .venue-zone--workshop {
+  min-height: 86px;
+}
+
+.booking .workshop-grid,
+.booking .venue-zone--workshop .workshop-grid {
+  width: 100%;
+  max-width: 520px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.18rem;
+  transform: none;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 10px;
+}
+
+.venue-flow {
+  display: none !important;
+}
+
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.76fr 0.3fr 1.58fr 2.6fr;
+    grid-template-rows: 1fr 1fr 46px 28px;
+  }
+
+  .booking .venue-zone--stage {
+    min-height: 320px;
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(20px, 1fr));
+    grid-auto-flow: column;
+    min-height: 226px;
+    gap: 0.22rem 0.45rem;
+  }
+
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(44px, 1fr));
+    grid-template-areas:
+      "b1 b2 b3 b4 . b5 b6"
+      ". . . . . . b7"
+      ". . b16 b15 . . b8"
+      "b14 b13 b12 . b11 b10 b9";
+    gap: 0.55rem;
+  }
+
+  .booking .venue-zone--workshop {
+    min-height: 82px;
+  }
+}
+
+@media (max-width: 759px) {
+  .booking .venue-zone__label {
+    position: static;
+    width: auto;
+    display: block;
+    border-right: 0;
+    padding: 0;
+    margin-bottom: 0.45rem;
+  }
+
+  .booking .venue-zone__label span {
+    writing-mode: initial;
+    transform: none;
+    text-align: left;
+  }
+
+  .booking .venue-zone--vip,
+  .booking .venue-zone--seats,
+  .booking .venue-zone--booths,
+  .booking .venue-zone--workshop {
+    padding-left: 0.55rem;
+  }
+
+  .booking .booth-grid,
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .booking .booth-grid .booking-unit {
+    grid-area: auto !important;
+  }
+}
+
+/* Floor-plan alignment pass based on detailed layout notes */
+.booking .venue-zone--seats {
+  overflow: hidden;
+}
+
+.booking .venue-zone--seats::before,
+.booking .venue-zone--seats::after {
+  left: 2.95rem;
+  right: 0.7rem;
+  border-top: 2px solid rgba(168, 85, 247, 0.85);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.18);
+}
+
+.booking .venue-zone--seats::before {
+  top: 37%;
+}
+
+.booking .venue-zone--seats::after {
+  top: 64%;
+}
+
+.booking .venue-zone--seats .seat-grid {
+  grid-auto-flow: column;
+}
+
+.booking .venue-zone--seats .booking-unit:nth-child(8n+2),
+.booking .venue-zone--seats .booking-unit:nth-child(8n+4),
+.booking .venue-zone--seats .booking-unit:nth-child(8n+6) {
+  margin-bottom: 0.74rem;
+}
+
+.booking .venue-zone--booths {
+  overflow: hidden;
+}
+
+.booking .venue-zone--booths::before,
+.booking .venue-zone--booths::after {
+  left: 2.95rem;
+  right: 0.72rem;
+  border-top: 2px solid rgba(168, 85, 247, 0.85);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.18);
+}
+
+.booking .venue-zone--booths::before {
+  top: 31%;
+}
+
+.booking .venue-zone--booths::after {
+  top: 68%;
+}
+
+.booking .booth-grid,
+.booking .venue-zone--booths .booth-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 46px 28px 46px 28px 46px;
+  grid-template-areas:
+    "b1 b2 b3 b4 . b5 b6"
+    ". . . . . . ."
+    ". . b16 b15 . . b8"
+    ". . . . . . ."
+    "b14 b13 b12 . b11 b10 b9";
+  gap: 0.42rem;
+}
+
+.booking .booth-grid .booking-unit:nth-child(8) {
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+.booking .venue-zone--hall-entry {
+  justify-self: center;
+  align-self: center;
+  width: min(120px, 70%);
+  min-height: 34px;
+  padding: 0.35rem 0.55rem;
+}
+
+.booking .venue-zone--hall-entry span,
+.booking .venue-zone--main-entrance span {
+  font-size: 0.58rem;
+}
+
+.booking .venue-zone--hall-entry strong,
+.booking .venue-zone--main-entrance strong {
+  font-size: 0.68rem;
+}
+
+.booking .venue-zone--main-entrance,
+.booking .venue-zone--registration {
+  justify-self: start;
+  align-self: center;
+  width: min(108px, 100%);
+  min-height: 54px;
+}
+
+.booking .venue-zone--main-entrance {
+  margin-right: 0.85rem;
+}
+
+.booking .venue-zone--registration {
+  margin-right: 0.85rem;
+}
+
+.booking .venue-zone--workshop {
+  justify-content: center;
+}
+
+.booking .venue-zone--workshop .workshop-grid {
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: 0;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 10px);
+}
+
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.76fr 0.3fr 1.55fr 2.68fr;
+    grid-template-rows: 1fr 1fr 42px 28px;
+    grid-template-areas:
+      "stage vip seats booths"
+      "stage vip seats booths"
+      "photo photo photo booths"
+      "photo photo entry booths";
+  }
+
+  .venue-floor--lower {
+    grid-template-columns: 0.72fr 1.64fr 1.82fr 0.72fr;
+    grid-template-rows: 0.9fr 1.04fr 0.48fr;
+    grid-template-areas:
+      "reg bar dining restroom"
+      "entrance bar dining restroom"
+      ". workshop workshop smoking";
+  }
+
+  .booking .venue-zone--stage {
+    min-height: 330px;
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(18px, 1fr));
+    min-height: 238px;
+    gap: 0.18rem 0.42rem;
+  }
+
+  .booking .booking-unit {
+    min-height: 22px;
+  }
+
+  .booking .booking-unit--booth {
+    min-height: 46px;
+  }
+
+  .booking .venue-zone--workshop {
+    min-height: 76px;
+  }
+}
+
+@media (max-width: 759px) {
+  .booking .venue-zone--seats .booking-unit {
+    margin-bottom: 0;
+  }
+
+  .booking .venue-zone--seats::before,
+  .booking .venue-zone--seats::after,
+  .booking .venue-zone--booths::before,
+  .booking .venue-zone--booths::after {
+    display: none;
+  }
+
+  .booking .venue-zone--main-entrance,
+  .booking .venue-zone--registration,
+  .booking .venue-zone--hall-entry {
+    width: auto;
+    margin-right: 0;
+  }
+}
+
+/* Final cleanup: visual-only seats, booth-only booking, and cleaner circulation spaces */
+.booking .venue-zone--seats::before,
+.booking .venue-zone--seats::after,
+.booking .venue-zone--booths::before,
+.booking .venue-zone--booths::after {
+  display: none !important;
+}
+
+.booking .venue-zone--seats .booking-unit {
+  margin-bottom: 0 !important;
+}
+
+.booking .venue-zone--seats .seat-grid {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 22px;
+  align-content: center;
+  gap: 0.4rem;
+}
+
+.booking .venue-zone--seats .booking-unit,
+.booking .venue-zone--vip .booking-unit,
+.booking .venue-zone--workshop .booking-unit {
+  cursor: default;
+  pointer-events: none;
+}
+
+.booking .venue-zone--seats .booking-unit:hover,
+.booking .venue-zone--vip .booking-unit:hover,
+.booking .venue-zone--workshop .booking-unit:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.booking .booth-grid,
+.booking .venue-zone--booths .booth-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: 44px 30px 44px 30px 44px;
+  grid-template-areas:
+    "b1 b2 b3 b4 . b5 b6 b7"
+    ". . . . . . . ."
+    ". . b16 b15 . . . b8"
+    ". . . . . . . ."
+    "b14 b13 b12 . . b11 b10 b9";
+  gap: 0.4rem;
+}
+
+.booking .venue-zone--hall-entry {
+  justify-self: start;
+  align-self: center;
+  width: min(112px, 100%);
+  margin-left: 0.25rem;
+}
+
+.booking .venue-zone--main-entrance {
+  justify-self: start;
+  align-self: end;
+  width: min(98px, 100%);
+  min-height: 46px;
+  margin: 0 1.1rem 0 0;
+}
+
+.booking .venue-zone--registration {
+  justify-self: start;
+  align-self: start;
+  width: min(104px, 100%);
+  min-height: 52px;
+  margin: 0 1rem 0 0;
+}
+
+.booking .venue-zone--workshop {
+  min-height: 62px;
+  padding-block: 0.45rem;
+}
+
+.booking .venue-zone--workshop .venue-zone__label span {
+  font-size: 0.56rem;
+}
+
+.booking .venue-zone--workshop .workshop-grid {
+  max-width: 245px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 8px);
+  gap: 0.14rem;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 8px;
+}
+
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.76fr 0.3fr 1.52fr 2.72fr;
+    grid-template-rows: 1fr 1fr 46px 26px;
+    grid-template-areas:
+      "stage vip seats booths"
+      "stage vip seats booths"
+      "photo photo entry booths"
+      "photo photo . booths";
+  }
+
+  .venue-floor--lower {
+    grid-template-columns: 0.74fr 1.62fr 1.82fr 0.72fr;
+    grid-template-rows: 0.86fr 1fr 0.42fr;
+    grid-template-areas:
+      "reg . dining restroom"
+      ". bar dining restroom"
+      "entrance . workshop smoking";
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    min-height: 220px;
+  }
+
+  .booking .venue-zone--photo {
+    min-height: 74px;
+  }
+
+  .booking .venue-zone--bar {
+    min-height: 118px;
+  }
+
+  .booking .venue-zone--dining {
+    min-height: 168px;
+  }
+
+  .booking .venue-zone--workshop {
+    align-self: stretch;
+    min-height: 62px;
+  }
+}
+
+@media (max-width: 759px) {
+  .booking .booth-grid,
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .booking .venue-zone--hall-entry,
+  .booking .venue-zone--main-entrance,
+  .booking .venue-zone--registration {
+    width: auto;
+    margin: 0;
+  }
+
+  .booking .venue-zone--workshop .workshop-grid {
+    max-width: none;
+  }
+}
+
+/* Requested polish: align main blocks, keep empty circulation, booth-only red states */
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.76fr 0.3fr 1.55fr 2.72fr;
+    grid-template-rows: 1fr 1fr 46px 26px;
+    grid-template-areas:
+      "stage vip seats booths"
+      "stage vip seats booths"
+      "photo photo entry ."
+      "photo photo . .";
+  }
+
+  .booking .venue-zone--seats,
+  .booking .venue-zone--booths {
+    align-self: stretch;
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    min-height: 220px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 22px;
+    gap: 0.4rem;
+  }
+
+  .booking .venue-zone--hall-entry {
+    justify-self: start;
+    align-self: center;
+  }
+}
+
+.booking .venue-zone--vip .booking-unit.is-booked,
+.booking .venue-zone--seats .booking-unit.is-booked,
+.booking .venue-zone--workshop .booking-unit.is-booked {
+  background: rgba(100, 116, 139, 0.22);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: transparent;
+}
+
+.booking .venue-zone--booths .booking-unit.is-booked {
+  background: rgba(239, 68, 68, 0.88);
+  border-color: rgba(254, 202, 202, 0.42);
+  color: var(--white);
+}
+
+.booking .venue-zone--workshop {
+  padding: 0.55rem;
+  min-height: 62px;
+}
+
+.booking .venue-zone--workshop .venue-zone__label {
+  position: static;
+  width: auto;
+  display: block;
+  place-items: initial;
+  padding: 0;
+  margin-bottom: 0.35rem;
+  border-right: 0;
+}
+
+.booking .venue-zone--workshop .venue-zone__label span {
+  writing-mode: initial;
+  transform: none;
+  text-align: left;
+  white-space: normal;
+  font-size: 0.62rem;
+  line-height: 1.2;
+}
+
+.booking .venue-zone--workshop .venue-zone__label small {
+  display: block;
+  text-align: left;
+  font-size: 0.56rem;
+  line-height: 1.25;
+  margin-top: 0.15rem;
+}
+
+.booking .venue-zone--workshop .workshop-grid {
+  max-width: 230px;
+  margin-left: auto;
+  margin-right: 0;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 8px);
+  gap: 0.14rem;
+}
+
+.booking .booking-unit--workshop {
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0;
+}
+
+/* Final visual simplification: no legend, visual-only uniform seats/workshop, balanced form map */
+.booking__legend {
+  display: none !important;
+}
+
+.booking .venue-zone--seats .booking-unit,
+.booking .venue-zone--vip .booking-unit,
+.booking .venue-zone--workshop .booking-unit {
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.booking .venue-zone--seats .booking-unit,
+.booking .venue-zone--seats .booking-unit.is-available,
+.booking .venue-zone--seats .booking-unit.is-booked,
+.booking .venue-zone--vip .booking-unit,
+.booking .venue-zone--vip .booking-unit.is-vip,
+.booking .venue-zone--vip .booking-unit.is-booked {
+  background: rgba(125, 211, 252, 0.22);
+  border-color: rgba(125, 211, 252, 0.28);
+}
+
+.booking .venue-zone--workshop .booking-unit,
+.booking .venue-zone--workshop .booking-unit.is-available,
+.booking .venue-zone--workshop .booking-unit.is-booked {
+  background: rgba(167, 139, 250, 0.3);
+  border-color: rgba(196, 181, 253, 0.32);
+}
+
+.booking .venue-zone--seats .booking-unit.is-booked::before,
+.booking .venue-zone--seats .booking-unit.is-booked::after,
+.booking .venue-zone--vip .booking-unit.is-booked::before,
+.booking .venue-zone--vip .booking-unit.is-booked::after,
+.booking .venue-zone--workshop .booking-unit.is-booked::before,
+.booking .venue-zone--workshop .booking-unit.is-booked::after {
+  display: none;
+}
+
+.booking__side {
+  align-content: start;
+}
+
+.booking__form {
+  min-height: 0;
+}
+
+@media (min-width: 1120px) {
+  .booking__layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: stretch;
+  }
+
+  .booking__map-card,
+  .booking__side {
+    min-height: 0;
+  }
+
+  .booking .venue-map {
+    height: 100%;
+  }
+
+  .venue-floor--upper {
+    min-height: 300px;
+  }
+
+  .venue-floor--lower {
+    min-height: 245px;
+  }
+
+  .booking .venue-zone--stage {
+    min-height: 300px;
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    min-height: 188px;
+    grid-auto-rows: 18px;
+    gap: 0.34rem;
+  }
+
+  .booking .booth-grid,
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-rows: 38px 24px 38px 24px 38px;
+    gap: 0.34rem;
+  }
+
+  .booking .booking-unit--booth {
+    min-height: 38px;
+  }
+
+  .booking .venue-zone--bar {
+    min-height: 98px;
+  }
+
+  .booking .venue-zone--dining {
+    min-height: 138px;
+  }
+}
+
+/* Overflow correction: keep the venue map inside its card on every viewport */
+.booking__map-card,
+.booking .venue-map,
+.booking .venue-floor,
+.booking .venue-zone {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.booking__map-card {
+  overflow: hidden;
+}
+
+.booking .venue-map {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+.booking .venue-floor {
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+.booking .venue-zone {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.booking .seat-grid,
+.booking .booth-grid,
+.booking .workshop-grid {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.booking .booking-unit {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.booking .venue-zone--stage {
+  min-height: 240px !important;
+}
+
+.booking .venue-zone--seats .seat-grid {
+  min-height: 0 !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-rows: 16px !important;
+  gap: 0.28rem !important;
+}
+
+.booking .venue-zone--seats .booking-unit {
+  min-height: 16px !important;
+}
+
+.booking .booth-grid,
+.booking .venue-zone--booths .booth-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  grid-template-rows: 34px 18px 34px 18px 34px !important;
+  gap: 0.28rem !important;
+}
+
+.booking .booking-unit--booth {
+  min-height: 34px !important;
+  font-size: 0.48rem;
+}
+
+.booking .venue-zone--workshop {
+  min-height: 54px !important;
+}
+
+.booking .venue-zone--workshop .workshop-grid {
+  max-width: 180px !important;
+  grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, 6px) !important;
+  gap: 0.1rem !important;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 6px !important;
+}
+
+.booking .venue-zone--bar {
+  min-height: 84px !important;
+}
+
+.booking .venue-zone--dining {
+  min-height: 110px !important;
+}
+
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.72fr 0.28fr 1.48fr 2.52fr !important;
+    grid-template-rows: 1fr 1fr 38px 22px !important;
+    gap: 0.45rem !important;
+  }
+
+  .venue-floor--lower {
+    grid-template-columns: 0.68fr 1.45fr 1.55fr 0.68fr !important;
+    grid-template-rows: 0.78fr 0.9fr 0.34fr !important;
+    gap: 0.45rem !important;
+  }
+}
+
+@media (max-width: 759px) {
+  .booking .venue-map {
+    padding: 0.55rem;
+  }
+
+  .booking .venue-floor {
+    padding: 0.5rem;
+  }
+
+  .booking .booth-grid,
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+  }
+}
+
+/* Size correction: make the venue map readable again while staying contained */
+.booking .venue-map {
+  padding: 0.9rem !important;
+  gap: 0.75rem !important;
+}
+
+.booking .venue-floor {
+  padding: 0.75rem !important;
+  gap: 0.65rem !important;
+}
+
+.booking .venue-zone {
+  padding: 0.68rem !important;
+}
+
+.booking .venue-zone--vip,
+.booking .venue-zone--seats,
+.booking .venue-zone--booths {
+  padding-left: 2.6rem !important;
+}
+
+.booking .venue-zone--stage {
+  min-height: 320px !important;
+}
+
+.booking .venue-zone--seats .seat-grid {
+  grid-auto-rows: 22px !important;
+  gap: 0.38rem !important;
+  min-height: 220px !important;
+}
+
+.booking .venue-zone--seats .booking-unit {
+  min-height: 22px !important;
+}
+
+.booking .booth-grid,
+.booking .venue-zone--booths .booth-grid {
+  grid-template-rows: 46px 30px 46px 30px 46px !important;
+  gap: 0.42rem !important;
+}
+
+.booking .booking-unit--booth {
+  min-height: 46px !important;
+  font-size: 0.58rem !important;
+}
+
+.booking .venue-zone--bar {
+  min-height: 120px !important;
+}
+
+.booking .venue-zone--dining {
+  min-height: 160px !important;
+}
+
+.booking .venue-zone--workshop {
+  min-height: 72px !important;
+  padding: 0.6rem !important;
+}
+
+.booking .venue-zone--workshop .workshop-grid {
+  max-width: 260px !important;
+  grid-template-rows: repeat(2, 8px) !important;
+  gap: 0.14rem !important;
+}
+
+.booking .booking-unit--workshop {
+  min-height: 8px !important;
+}
+
+@media (min-width: 1120px) {
+  .booking__layout {
+    grid-template-columns: minmax(0, 1fr) 360px !important;
+  }
+
+  .venue-floor--upper {
+    grid-template-columns: 0.76fr 0.3fr 1.55fr 2.72fr !important;
+    grid-template-rows: 1fr 1fr 46px 26px !important;
+  }
+
+  .venue-floor--lower {
+    grid-template-columns: 0.74fr 1.62fr 1.82fr 0.72fr !important;
+    grid-template-rows: 0.86fr 1fr 0.42fr !important;
+  }
+}
+
+@media (max-width: 759px) {
+  .booking .venue-zone--stage {
+    min-height: 220px !important;
+  }
+
+  .booking .venue-zone--vip,
+  .booking .venue-zone--seats,
+  .booking .venue-zone--booths {
+    padding-left: 0.7rem !important;
+  }
+}
+
+/* Text polish */
+.booking .venue-zone--stage small {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: center;
+  max-height: 130px;
+  margin-top: 0.55rem;
+  line-height: 1.2;
+}
+
+.booking .venue-zone--bar strong,
+.booking .venue-zone--dining strong {
+  display: none;
+}
+
+.booking .booking-unit--booth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.18rem !important;
+  font-size: clamp(0.38rem, 0.55vw, 0.52rem) !important;
+  line-height: 1.05;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Booth readability: give labels enough room without changing the U layout */
+.booking .booth-grid,
+.booking .venue-zone--booths .booth-grid {
+  grid-template-rows: 56px 30px 56px 30px 56px !important;
+  gap: 0.44rem !important;
+}
+
+.booking .booking-unit--booth {
+  min-height: 56px !important;
+  padding: 0.3rem 0.24rem !important;
+  font-size: clamp(0.46rem, 0.62vw, 0.58rem) !important;
+  line-height: 1.15;
+}
+
+/* Booth readability: widen exhibition columns */
+@media (min-width: 760px) {
+  .venue-floor--upper {
+    grid-template-columns: 0.76fr 0.3fr 1.45fr 2.85fr !important;
+  }
+
+  .booking .booth-grid,
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 0.34rem !important;
+  }
+}
+
+/* Booth labels are two-line to avoid clipping inside narrow tiles */
+.booking .booking-unit--booth {
+  white-space: normal !important;
+  word-break: normal;
+  overflow-wrap: normal;
+  font-size: clamp(0.42rem, 0.54vw, 0.52rem) !important;
+  line-height: 1.08;
+}
+
+/* Stage label cleanup: keep Panggung vertical, place details beside it */
+.booking .venue-zone--stage {
+  display: grid !important;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: center;
+  column-gap: 0.8rem;
+  padding-inline: 0.85rem !important;
+}
+
+.booking .venue-zone--stage > span {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  margin: 0;
+}
+
+.booking .venue-zone--stage > strong,
+.booking .venue-zone--stage > small {
+  grid-column: 2;
+  writing-mode: initial;
+  transform: none;
+  text-align: left;
+  align-self: center;
+  justify-self: start;
+}
+
+.booking .venue-zone--stage > small {
+  max-height: none;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.booking .venue-zone--stage > strong,
+.booking .venue-zone--stage > small {
+  display: none !important;
+}
+
+.booking .venue-zone--stage {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Venue map text cleanup: keep only primary area labels */
+.booking .venue-zone > strong,
+.booking .venue-zone > small,
+.booking .venue-zone__label small {
+  display: none !important;
+}
+
+/* Mobile venue map: keep the desktop blueprint intact inside a horizontal scroller */
+@media (max-width: 759px) {
+  .booking__map-card {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.85rem !important;
+  }
+
+  .booking__map-card::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .booking__map-card::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: 999px;
+  }
+
+  .booking__map-card::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.45);
+    border-radius: 999px;
+  }
+
+  .booking__toolbar,
+  .booking__side {
+    min-width: 0;
+  }
+
+  .booking .venue-map {
+    width: 980px;
+    min-width: 980px;
+    padding: 0.9rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .booking .venue-map__title strong {
+    font-size: 2.05rem;
+  }
+
+  .booking .venue-floor {
+    padding: 0.75rem !important;
+    gap: 0.65rem !important;
+  }
+
+  .venue-floor--upper {
+    min-height: 455px !important;
+    grid-template-columns: 0.76fr 0.3fr 1.45fr 2.85fr !important;
+    grid-template-rows: 1fr 1fr 46px 26px !important;
+    grid-template-areas:
+      "stage vip seats booths"
+      "stage vip seats booths"
+      "photo photo entry ."
+      "photo photo . .";
+  }
+
+  .venue-floor--lower {
+    min-height: 360px !important;
+    grid-template-columns: 0.74fr 1.62fr 1.82fr 0.72fr !important;
+    grid-template-rows: 0.86fr 1fr 0.42fr !important;
+    grid-template-areas:
+      "reg . dining restroom"
+      ". bar dining restroom"
+      "entrance . workshop smoking";
+  }
+
+  .venue-zone--stage { grid-area: stage; }
+  .venue-zone--vip { grid-area: vip; }
+  .venue-zone--seats { grid-area: seats; }
+  .venue-zone--booths { grid-area: booths; }
+  .venue-zone--photo { grid-area: photo; }
+  .venue-zone--hall-entry { grid-area: entry; }
+  .venue-zone--main-entrance { grid-area: entrance; }
+  .venue-zone--registration { grid-area: reg; }
+  .venue-zone--bar { grid-area: bar; }
+  .venue-zone--dining { grid-area: dining; }
+  .venue-zone--restroom { grid-area: restroom; }
+  .venue-zone--workshop { grid-area: workshop; }
+  .venue-zone--smoking { grid-area: smoking; }
+
+  .booking .venue-zone {
+    padding: 0.68rem !important;
+    border-radius: 10px;
+  }
+
+  .booking .venue-zone--stage {
+    min-height: 320px !important;
+    padding-inline: 0.85rem !important;
+  }
+
+  .booking .venue-zone--vip,
+  .booking .venue-zone--seats,
+  .booking .venue-zone--booths {
+    padding-left: 2.6rem !important;
+  }
+
+  .booking .venue-zone--seats .seat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-rows: 22px !important;
+    min-height: 220px !important;
+    gap: 0.38rem !important;
+  }
+
+  .booking .venue-zone--seats .booking-unit {
+    min-height: 22px !important;
+  }
+
+  .booking .booth-grid,
+  .booking .venue-zone--booths .booth-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    grid-template-rows: 56px 30px 56px 30px 56px !important;
+    grid-template-areas:
+      "b1 b2 b3 b4 . b5 b6 b7"
+      ". . . . . . . ."
+      ". . b16 b15 . . . b8"
+      ". . . . . . . ."
+      "b14 b13 b12 . . b11 b10 b9";
+    gap: 0.34rem !important;
+  }
+
+  .booking .booking-unit--booth {
+    min-height: 56px !important;
+    font-size: 0.52rem !important;
+    padding: 0.3rem 0.24rem !important;
+  }
+
+  .booking .venue-zone--bar {
+    min-height: 120px !important;
+  }
+
+  .booking .venue-zone--dining {
+    min-height: 160px !important;
+  }
+
+  .booking .venue-zone--workshop {
+    min-height: 72px !important;
+  }
+
+  .booking .venue-zone--workshop .workshop-grid {
+    max-width: 260px !important;
+    grid-template-rows: repeat(2, 8px) !important;
+  }
+
+  .booking .booth-grid .booking-unit:nth-child(1) { grid-area: b1 !important; }
+  .booking .booth-grid .booking-unit:nth-child(2) { grid-area: b2 !important; }
+  .booking .booth-grid .booking-unit:nth-child(3) { grid-area: b3 !important; }
+  .booking .booth-grid .booking-unit:nth-child(4) { grid-area: b4 !important; }
+  .booking .booth-grid .booking-unit:nth-child(5) { grid-area: b5 !important; }
+  .booking .booth-grid .booking-unit:nth-child(6) { grid-area: b6 !important; }
+  .booking .booth-grid .booking-unit:nth-child(7) { grid-area: b7 !important; }
+  .booking .booth-grid .booking-unit:nth-child(8) { grid-area: b8 !important; }
+  .booking .booth-grid .booking-unit:nth-child(9) { grid-area: b9 !important; }
+  .booking .booth-grid .booking-unit:nth-child(10) { grid-area: b10 !important; }
+  .booking .booth-grid .booking-unit:nth-child(11) { grid-area: b11 !important; }
+  .booking .booth-grid .booking-unit:nth-child(12) { grid-area: b12 !important; }
+  .booking .booth-grid .booking-unit:nth-child(13) { grid-area: b13 !important; }
+  .booking .booth-grid .booking-unit:nth-child(14) { grid-area: b14 !important; }
+  .booking .booth-grid .booking-unit:nth-child(15) { grid-area: b15 !important; }
+  .booking .booth-grid .booking-unit:nth-child(16) { grid-area: b16 !important; }
+}

@@ -23,6 +23,7 @@ window.addEventListener('DOMContentLoaded', () => {
       ${typeof A.process === 'function' ? A.process() : ''}
       ${typeof A.map === 'function' ? A.map() : ''}
       ${typeof A.form === 'function' ? A.form() : ''}
+      ${typeof A.booking === 'function' ? A.booking() : ''}
       ${typeof A.faq === 'function' ? A.faq() : ''}
       ${typeof A.cta === 'function' ? A.cta() : ''}
       ${typeof A.footer === 'function' ? A.footer() : ''}
@@ -55,6 +56,10 @@ window.addEventListener('DOMContentLoaded', () => {
   try {
     if (typeof A.formInit === 'function') A.formInit();
   } catch (e) { console.error("Form init:", e); }
+
+  try {
+    if (typeof A.bookingInit === 'function') A.bookingInit();
+  } catch (e) { console.error("Booking init:", e); }
 
   try {
     if (typeof A.heroInit === 'function') A.heroInit();

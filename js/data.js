@@ -14,6 +14,7 @@ window.SorceryData = {
     { label: "Format",   href: "#format" },
     { label: "Agenda",   href: "#agenda" },
     { label: "Tamu",     href: "#investors" },
+    { label: "Book Seat", href: "#seat-booking" },
     { label: "FAQ",      href: "#faq" }
   ],
 
